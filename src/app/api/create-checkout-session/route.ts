@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     } catch (error) {
         console.error("Create checkout session error:", error);
         return NextResponse.json(
-            { error: "Failed to create checkout session" },
+            { error: error instanceof Error ? error.message : "Failed to create checkout session" },
             { status: 500 }
         );
     }

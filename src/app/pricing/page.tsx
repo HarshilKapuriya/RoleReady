@@ -86,7 +86,7 @@ export default function PricingPage() {
             if (data.url) {
                 window.location.href = data.url;
             } else {
-                toast.error("Failed to create checkout session");
+                toast.error(data.error || "Failed to create checkout session");
             }
         } catch {
             toast.error("Something went wrong");
