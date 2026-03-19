@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Star,
 } from "lucide-react";
+import PricingGrid from "@/components/PricingGrid";
 
 const features = [
   {
@@ -52,58 +53,6 @@ const features = [
     title: "Save & Reuse",
     description:
       "Dashboard to store, edit, and revisit all your generated job descriptions.",
-  },
-];
-
-const plans = [
-  {
-    name: "Free",
-    price: "$0",
-    period: "forever",
-    description: "Perfect for trying it out",
-    features: [
-      "5 generations/month",
-      "All job templates",
-      "Copy to clipboard",
-      "Basic support",
-    ],
-    cta: "Get Started Free",
-    href: "/sign-up",
-    popular: false,
-  },
-  {
-    name: "Pro",
-    price: "$49",
-    period: "/month",
-    description: "For hiring managers & recruiters",
-    features: [
-      "Unlimited generations",
-      "Export to .docx",
-      "Save to dashboard",
-      "Priority AI processing",
-      "Edit & regenerate",
-      "Email support",
-    ],
-    cta: "Start Pro Trial",
-    href: "/sign-up",
-    popular: true,
-  },
-  {
-    name: "Team",
-    price: "$99",
-    period: "/month",
-    description: "For HR teams & agencies",
-    features: [
-      "Everything in Pro",
-      "5 team members",
-      "Shared JD library",
-      "Brand templates",
-      "Analytics dashboard",
-      "Priority support",
-    ],
-    cta: "Start Team Trial",
-    href: "/sign-up",
-    popular: false,
   },
 ];
 
@@ -286,65 +235,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {plans.map((plan, i) => (
-              <div
-                key={i}
-                className={`relative p-8 rounded-2xl transition-all duration-300 hover:translate-y-[-4px] ${plan.popular
-                    ? "gradient-bg text-white border-2 border-transparent"
-                    : "glass glass-hover"
-                  }`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-[var(--color-primary)] rounded-full text-xs font-bold">
-                    MOST POPULAR
-                  </div>
-                )}
-                <h3 className="text-lg font-semibold mb-1">{plan.name}</h3>
-                <p
-                  className={`text-sm mb-4 ${plan.popular
-                      ? "text-white/80"
-                      : "text-[var(--color-text-muted)]"
-                    }`}
-                >
-                  {plan.description}
-                </p>
-                <div className="flex items-baseline gap-1 mb-6">
-                  <span className="text-4xl font-bold">{plan.price}</span>
-                  <span
-                    className={`text-sm ${plan.popular
-                        ? "text-white/70"
-                        : "text-[var(--color-text-muted)]"
-                      }`}
-                  >
-                    {plan.period}
-                  </span>
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm">
-                      <Check
-                        className={`w-4 h-4 flex-shrink-0 ${plan.popular
-                            ? "text-white"
-                            : "text-[var(--color-success)]"
-                          }`}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={plan.href}
-                  className={`block text-center py-3 rounded-xl font-medium transition-all duration-300 ${plan.popular
-                      ? "bg-white text-[var(--color-primary)] hover:bg-white/90"
-                      : "gradient-bg text-white hover:opacity-90"
-                    }`}
-                >
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
+          <PricingGrid />
         </div>
       </section>
 

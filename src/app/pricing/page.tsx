@@ -1,100 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { useUser } from "@clerk/nextjs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SpinnerButton from "@/components/SpinnerButton";
-import toast from "react-hot-toast";
-import { Check, Sparkles } from "lucide-react";
-import Link from "next/link";
-
-const plans = [
-    {
-        key: "free",
-        name: "Free",
-        price: "$0",
-        period: "forever",
-        description: "Perfect for trying it out",
-        features: [
-            "5 generations per month",
-            "All job templates",
-            "Copy to clipboard",
-            "Basic support",
-        ],
-        cta: "Get Started Free",
-        popular: false,
-    },
-    {
-        key: "pro",
-        name: "Pro",
-        price: "$49",
-        period: "/month",
-        description: "For hiring managers & recruiters",
-        features: [
-            "Unlimited generations",
-            "Export to .docx",
-            "Save to dashboard",
-            "Priority AI processing",
-            "Edit & regenerate",
-            "Email support",
-        ],
-        cta: "Upgrade to Pro",
-        popular: true,
-    },
-    {
-        key: "team",
-        name: "Team",
-        price: "$99",
-        period: "/month",
-        description: "For HR teams & agencies",
-        features: [
-            "Everything in Pro",
-            "5 team members",
-            "Shared JD library",
-            "Brand templates",
-            "Analytics dashboard",
-            "Priority support",
-        ],
-        cta: "Upgrade to Team",
-        popular: false,
-    },
-];
+import PricingGrid from "@/components/PricingGrid";
+import { Sparkles } from "lucide-react";
 
 export default function PricingPage() {
-    const { user, isSignedIn } = useUser();
-    const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
-
-    const handleUpgrade = async (planKey: string) => {
-        if (!isSignedIn) {
-            window.location.href = "/sign-up";
-            return;
-        }
-
-        if (planKey === "free") return;
-
-        setLoadingPlan(planKey);
-        try {
-            const res = await fetch("/api/create-checkout-session", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ plan: planKey }),
-            });
-
-            const data = await res.json();
-
-            if (data.url) {
-                window.location.href = data.url;
-            } else {
-                toast.error(data.error || "Failed to create checkout session");
-            }
-        } catch {
-            toast.error("Something went wrong");
-        } finally {
-            setLoadingPlan(null);
-        }
-    };
-
     return (
         <div className="min-h-screen bg-[var(--color-surface)]">
             <Navbar />
@@ -116,82 +27,7 @@ export default function PricingPage() {
                     </div>
 
                     {/* Plans Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                        {plans.map((plan) => (
-                            <div
-                                key={plan.key}
-                                className={`relative p-8 rounded-2xl transition-all duration-300 hover:translate-y-[-4px] ${plan.popular
-                                        ? "gradient-bg text-white border-2 border-transparent animate-glow"
-                                        : "glass glass-hover"
-                                    }`}
-                            >
-                                {plan.popular && (
-                                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-white text-[var(--color-primary)] rounded-full text-xs font-bold">
-                                        MOST POPULAR
-                                    </div>
-                                )}
-
-                                <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
-                                <p
-                                    className={`text-sm mb-6 ${plan.popular
-                                            ? "text-white/80"
-                                            : "text-[var(--color-text-muted)]"
-                                        }`}
-                                >
-                                    {plan.description}
-                                </p>
-
-                                <div className="flex items-baseline gap-1 mb-8">
-                                    <span className="text-5xl font-bold">{plan.price}</span>
-                                    <span
-                                        className={`text-sm ${plan.popular
-                                                ? "text-white/70"
-                                                : "text-[var(--color-text-muted)]"
-                                            }`}
-                                    >
-                                        {plan.period}
-                                    </span>
-                                </div>
-
-                                <ul className="space-y-3 mb-8">
-                                    {plan.features.map((feature, j) => (
-                                        <li key={j} className="flex items-center gap-2 text-sm">
-                                            <Check
-                                                className={`w-4 h-4 flex-shrink-0 ${plan.popular
-                                                        ? "text-white"
-                                                        : "text-[var(--color-success)]"
-                                                    }`}
-                                            />
-                                            <span>{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {plan.key === "free" ? (
-                                    <Link
-                                        href="/sign-up"
-                                        className={`block text-center py-3 rounded-xl font-medium transition-all duration-300 ${plan.popular
-                                                ? "bg-white text-[var(--color-primary)] hover:bg-white/90"
-                                                : "gradient-bg text-white hover:opacity-90"
-                                            }`}
-                                    >
-                                        {plan.cta}
-                                    </Link>
-                                ) : (
-                                    <SpinnerButton
-                                        loading={loadingPlan === plan.key}
-                                        onClick={() => handleUpgrade(plan.key)}
-                                        className={`w-full py-3 rounded-xl text-sm ${plan.popular
-                                                ? "bg-white text-[var(--color-primary)] hover:bg-white/90"
-                                                : "gradient-bg text-white hover:opacity-90"
-                                            }`}
-                                    >
-                                        {plan.cta}
-                                    </SpinnerButton>
-                                )}
-                            </div>
-                        ))}
-                    </div>
+                    <PricingGrid />
 
                     {/* FAQ */}
                     <div className="mt-20 max-w-2xl mx-auto">
@@ -210,27 +46,22 @@ export default function PricingPage() {
                                 },
                                 {
                                     q: "Do you offer refunds?",
-                                    a: "We offer a 14-day money-back guarantee. If you're not satisfied, contact us for a full refund.",
+                                    a: "We offer a 14-day money-back guarantee if you're not satisfied with the generated job descriptions.",
                                 },
                                 {
-                                    q: "Is the AI really bias-free?",
-                                    a: "Our AI is trained to avoid gendered, ableist, and exclusionary language. Each JD is checked for inclusivity before generation.",
+                                    q: "Can I use the JDs anywhere?",
+                                    a: "Absolutely. Once generated, you own the job description and can post it to any job board, your website, or ATS.",
                                 },
                             ].map((faq, i) => (
-                                <details
+                                <div
                                     key={i}
-                                    className="glass rounded-xl p-5 group cursor-pointer"
+                                    className="glass p-6 rounded-2xl border border-[var(--color-border)]"
                                 >
-                                    <summary className="text-sm font-medium text-white list-none flex items-center justify-between">
-                                        {faq.q}
-                                        <span className="text-[var(--color-text-muted)] group-open:rotate-180 transition-transform">
-                                            ▾
-                                        </span>
-                                    </summary>
-                                    <p className="text-sm text-[var(--color-text-muted)] mt-3 leading-relaxed">
+                                    <h4 className="text-white font-medium mb-2">{faq.q}</h4>
+                                    <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
                                         {faq.a}
                                     </p>
-                                </details>
+                                </div>
                             ))}
                         </div>
                     </div>
