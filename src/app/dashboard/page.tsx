@@ -91,7 +91,7 @@ export default function DashboardPage() {
         jd.job_title.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
-    const maxGenerations = userPlan === "free" ? 5 : -1;
+    const maxGenerations = userPlan === "free" ? 50 : -1;
 
     return (
         <div className="min-h-screen bg-[var(--color-surface)]">

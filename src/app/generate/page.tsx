@@ -135,16 +135,16 @@ export default function GeneratePage() {
                             >
                                 <div
                                     className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 ${i <= currentStep
-                                            ? "gradient-bg text-white"
-                                            : "bg-[var(--color-surface-light)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
+                                        ? "gradient-bg text-white"
+                                        : "bg-[var(--color-surface-light)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
                                         }`}
                                 >
                                     <step.icon className="w-5 h-5" />
                                 </div>
                                 <span
                                     className={`text-sm font-medium hidden sm:block ${i <= currentStep
-                                            ? "text-white"
-                                            : "text-[var(--color-text-muted)]"
+                                        ? "text-white"
+                                        : "text-[var(--color-text-muted)]"
                                         }`}
                                 >
                                     {step.title}
@@ -152,8 +152,8 @@ export default function GeneratePage() {
                                 {i < steps.length - 1 && (
                                     <div
                                         className={`w-8 sm:w-16 h-0.5 mx-2 transition-colors ${i < currentStep
-                                                ? "bg-[var(--color-primary)]"
-                                                : "bg-[var(--color-border)]"
+                                            ? "bg-[var(--color-primary)]"
+                                            : "bg-[var(--color-border)]"
                                             }`}
                                     />
                                 )}
@@ -242,8 +242,8 @@ export default function GeneratePage() {
                                             type="button"
                                             onClick={() => toggleCulture(option)}
                                             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${formData.culture.includes(option)
-                                                    ? "gradient-bg text-white"
-                                                    : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-white"
+                                                ? "gradient-bg text-white"
+                                                : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-white"
                                                 }`}
                                         >
                                             {option}
@@ -263,8 +263,8 @@ export default function GeneratePage() {
                                             type="button"
                                             onClick={() => updateField("employmentType", type)}
                                             className={`p-3 rounded-xl text-sm font-medium transition-all duration-300 ${formData.employmentType === type
-                                                    ? "gradient-bg text-white"
-                                                    : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-white"
+                                                ? "gradient-bg text-white"
+                                                : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-white"
                                                 }`}
                                         >
                                             {type}
@@ -336,8 +336,8 @@ export default function GeneratePage() {
                                             type="button"
                                             onClick={() => updateField("wordCount", option.value)}
                                             className={`p-4 rounded-xl text-sm font-medium transition-all duration-300 text-center ${formData.wordCount === option.value
-                                                    ? "gradient-bg text-white"
-                                                    : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-white"
+                                                ? "gradient-bg text-white"
+                                                : "bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-white"
                                                 }`}
                                         >
                                             {option.label}

@@ -110,7 +110,7 @@ export default function LandingPage() {
             </span>
             <span className="flex items-center gap-1">
               <Check className="w-4 h-4 text-[var(--color-success)]" />
-              5 free generations
+              50 free generations
             </span>
             <span className="flex items-center gap-1">
               <Check className="w-4 h-4 text-[var(--color-success)]" />

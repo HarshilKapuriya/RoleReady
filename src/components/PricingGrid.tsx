@@ -15,7 +15,7 @@ const plans = [
         period: "forever",
         description: "Perfect for trying it out",
         features: [
-            "5 generations per month",
+            "50 generations per month",
             "All job templates",
             "Copy to clipboard",
             "Basic support",

@@ -29,8 +29,8 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider>
-      <html lang="en" className={inter.variable}>
-        <body className="font-[family-name:var(--font-inter)] antialiased">
+      <html lang="en" className={inter.variable} suppressHydrationWarning={true}>
+        <body className="font-[family-name:var(--font-inter)] antialiased" suppressHydrationWarning={true}>
           {children}
           <Toaster
             position="bottom-right"
